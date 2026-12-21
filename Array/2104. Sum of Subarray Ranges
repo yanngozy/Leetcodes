@@ -1,0 +1,35 @@
+def subArrayRanges(self, nums: list[int]) -> int:
+        n = len(nums)
+        left_min, left_max = [],[]
+        stack_min, stack_max = [-1],[-1]
+        for i in range(len(nums)):
+            while stack_min[-1]!=-1 and nums[i]<nums[stack_min[-1]]:
+                stack_min.pop()
+            while stack_max[-1]!=-1 and nums[i]>nums[stack_max[-1]]:
+                stack_max.pop()
+            
+            left_min.append(i-stack_min[-1])
+            left_max.append(i-stack_max[-1])
+            stack_min.append(i)
+            stack_max.append(i)
+        
+        right_min, right_max = [0]*n,[0]*n
+        stack_min, stack_max = [n],[n]
+        for i in range(n-1,-1,-1):
+            while stack_min[-1]!=n and nums[i]<=nums[stack_min[-1]]:
+                stack_min.pop()
+            while stack_max[-1]!=n and nums[i]>=nums[stack_max[-1]]:
+                stack_max.pop()
+            
+            right_min[i] = stack_min[-1]-i
+            right_max[i] = stack_max[-1]-i
+            stack_min.append(i)
+            stack_max.append(i)
+        
+        s = 0
+        for i in range(n):
+            s += nums[i]*(right_max[i]*left_max[i]-right_min[i]*left_min[i])
+
+         
+        return s
+        
